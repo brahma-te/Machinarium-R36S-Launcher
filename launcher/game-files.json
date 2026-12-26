@@ -1,0 +1,182 @@
+[
+  {
+    "file": "Galaxy.dll",
+    "size": 11542016,
+    "sha256": "ce02018731d71a95156466db3d8bb8a19fffab397eeec5c82971143c8f2bab8c"
+  },
+  {
+    "file": "Galaxy64.dll",
+    "size": 14389760,
+    "sha256": "9a45c55d622585ec6b72bf33c5ac322f2ccc1de2ff785ac1fc1230bd90c847d0"
+  },
+  {
+    "file": "d3dx9_27.dll",
+    "size": 2319568,
+    "sha256": "a70d571cd675c97c9eeb4a234dba1d667ffb54ec3bb14defb36b3e2f605ae257"
+  },
+  {
+    "file": "Machinarium.exe",
+    "size": 2733056,
+    "sha256": "73da15a5fb43ab0d5b94fe538ed4b2697e139b9fa2931e36b329a2d805e60482"
+  },
+  {
+    "file": "Machinarium_old_legacy_32bit_DX9.exe",
+    "size": 2068480,
+    "sha256": "7e02bf114ecacc8fd2815649aaad1d5f16b0c9e69166f7b02a1b15cf4932a0c2"
+  },
+  {
+    "file": "arch_win/13516.jpg",
+    "size": 5970384,
+    "sha256": "20b996a4aade32bcada9c17881b8da4697b3fa457817b8fdf9daa7b2f28f841f"
+  },
+  {
+    "file": "arch_win/14727510.jpg",
+    "size": 4120656,
+    "sha256": "844c8669b0b50c31d0cd556c6f797c229dd0bff35e3745536f97c1eef2e24baa"
+  },
+  {
+    "file": "arch_win/16557.jpg",
+    "size": 6062992,
+    "sha256": "02632a24f31597d43a1b6529c6dbc00143465082db08c4b88e20c3ccf6516358"
+  },
+  {
+    "file": "arch_win/16621.jpg",
+    "size": 5618320,
+    "sha256": "04c6823f9ceb4a422a6c6a918f52742176367ba51bb38f77ec71b9862a6663ee"
+  },
+  {
+    "file": "arch_win/16622.jpg",
+    "size": 5537776,
+    "sha256": "29d3aa9db68ac7b37e1040545ea6b777ff4b3d5de1a546a221407d4018a59181"
+  },
+  {
+    "file": "arch_win/16686.jpg",
+    "size": 7308240,
+    "sha256": "17d1b249941726a9d159277f6f641d5e774d422cb3d78b6fc92b15ee2832c2d7"
+  },
+  {
+    "file": "arch_win/16750.jpg",
+    "size": 4444016,
+    "sha256": "0107f96574e81ebf5a7dfe841b0b1aef5558fa284bae53052bda2b94b7b58aff"
+  },
+  {
+    "file": "arch_win/16751.jpg",
+    "size": 5607472,
+    "sha256": "0474328c3c4bd31c5cc9144d4afcb90a30eb668bc7f3e24c098e5dce204b5251"
+  },
+  {
+    "file": "arch_win/16815.jpg",
+    "size": 6238704,
+    "sha256": "23e7368e332076b343f52c0ac5a0c6be71ec6de8586b0a8f01f07c90b17d48db"
+  },
+  {
+    "file": "arch_win/16879.jpg",
+    "size": 4660464,
+    "sha256": "e504f82559147d6eac865dda08d5ae22a6f4d9ec3c852df36bc394f6aec51d9b"
+  },
+  {
+    "file": "arch_win/16880.jpg",
+    "size": 4591344,
+    "sha256": "70dd271f8aae4439f316c8e6888dec245fa59588ddc51d770be4ead25aeb7379"
+  },
+  {
+    "file": "arch_win/16944.jpg",
+    "size": 6193936,
+    "sha256": "20964c3521dc60232bc611a648c42e6ab5ac625cbe4d32fde11e0aec4f743868"
+  },
+  {
+    "file": "arch_win/17008.jpg",
+    "size": 6196208,
+    "sha256": "27343e3413a4a697bf7cc9a3141481b7ced71af8dcaf1e3ba05b98a435ad4814"
+  },
+  {
+    "file": "arch_win/17009.jpg",
+    "size": 10302000,
+    "sha256": "fc23f421fc5796272d9bd533392e3ef7f0b4aa31590228ee1b06784775f60589"
+  },
+  {
+    "file": "arch_win/17073.jpg",
+    "size": 8912208,
+    "sha256": "4eedd04a78cc0f39ee2ff82d4ad69f2247bd65e2a400aa818137f1b8031cb306"
+  },
+  {
+    "file": "arch_win/17137.jpg",
+    "size": 5985712,
+    "sha256": "7f8ce711bcf91ed4839eacf99fe6b4a542e7fd060513b162bc7b9c88868591e2"
+  },
+  {
+    "file": "arch_win/17138.jpg",
+    "size": 7030064,
+    "sha256": "30db02f643eefd8eaba621de17b75a838ce3e0aa02efe36f68b2f89cd5b0a557"
+  },
+  {
+    "file": "arch_win/17202.jpg",
+    "size": 9886800,
+    "sha256": "3918ada56b71d5460a0ab565930add3165ef7f33bbab1ac945f205dd41a2288b"
+  },
+  {
+    "file": "arch_win/17266.jpg",
+    "size": 5785968,
+    "sha256": "0b12f7d107a7de6916000d4a2599729c2213738afb6ad756585b92b34e92d285"
+  },
+  {
+    "file": "arch_win/17267.jpg",
+    "size": 11633392,
+    "sha256": "73ddb808f6b68bce0ab9015c5a11f533d081e473805770f809bf0301bbb9b884"
+  },
+  {
+    "file": "arch_win/17331.jpg",
+    "size": 3948368,
+    "sha256": "36bcf097c2b076289cdaa5612795434fb2abced5ff47bb78d1526e25b171cfde"
+  },
+  {
+    "file": "arch_win/17395.jpg",
+    "size": 5016432,
+    "sha256": "f977eb3f4d08d5a0bcfe6502aa2e532ec9ebec94211981e1107f901f6433b59d"
+  },
+  {
+    "file": "arch_win/17396.jpg",
+    "size": 4481008,
+    "sha256": "72a1ef59601ec9c537bd383709690030fbb1a0f972393bf9fd56a87425c71898"
+  },
+  {
+    "file": "arch_win/17460.jpg",
+    "size": 4890224,
+    "sha256": "a92e460f57ee125725d8729c9e4f6062153a15de30e07462fa546d189bbfe971"
+  },
+  {
+    "file": "arch_win/17524.jpg",
+    "size": 5587856,
+    "sha256": "0a2997465370a1f2097848a80d58f1a470254cd67f0580903a5bbb7bd68039c4"
+  },
+  {
+    "file": "arch_win/17525.jpg",
+    "size": 2375600,
+    "sha256": "9b7862becd30d5b74613dc9c577e74bd20d1b8018e34c295bc2915a39018f820"
+  },
+  {
+    "file": "arch_win/17589.jpg",
+    "size": 5895472,
+    "sha256": "695ff46caceaa28f3f8dfd90c5df20adf26195cc4d80670c404812cbe5e8ca65"
+  },
+  {
+    "file": "arch_win/17653.jpg",
+    "size": 4920656,
+    "sha256": "6a154c4694e4aaf8c51b279ae50f1e3bb644bf2e1c1724093badadbb8e8ae46d"
+  },
+  {
+    "file": "arch_win/17718.jpg",
+    "size": 8114864,
+    "sha256": "525af5401e67c301ee8cd071eaa09bc522c5a2c4a4b33b4e76a45828cd3ce925"
+  },
+  {
+    "file": "arch_win/29625.jpg",
+    "size": 2483792,
+    "sha256": "b852932ad813189967d08449397a559df37f178def9660070bb664cb8e28ce24"
+  },
+  {
+    "file": "arch_win/7005.jpg",
+    "size": 123179888,
+    "sha256": "30df44524a52d34470b08583419f262e7371f9997fb1f5f51d3b3152931324d5"
+  }
+]

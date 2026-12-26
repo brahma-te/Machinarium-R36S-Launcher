@@ -1,0 +1,12 @@
+{
+  "components": {
+    "box64": "26cd2d295dcc95e25bfb1381d1fc4775dc0705c1809020e406243102d20cd580",
+    "native/libGL.so.1": "4fa0ff31582f635713eb54b1f4926d59028f0a51c373e27f3ed3f771a07de017",
+    "native/mg07.so": "9640fcb21a8f45fcca6b0a2110cf5d5e83870d87d1b6c1072eb923183c8bcff0"
+  },
+  "runtime": {
+    "files": 1707,
+    "size": 546418289,
+    "sha256": "d39b919a631289780366403e3e2a67d55f265ac5a1bda1544a23f3c338fbe5ec"
+  }
+}

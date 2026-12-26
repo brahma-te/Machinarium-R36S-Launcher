@@ -1,0 +1,77 @@
+{
+  "xkb.deb": {
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxkbcommon/libxkbregistry0_1.7.0-2_arm64.deb",
+    "size": 15248,
+    "sha256": "44a68103b35aa8dc9f0656c51fa288ed6a5a5635e056a3dd28c4107b19ea57bf"
+  },
+  "xvfb.deb": {
+    "url": "https://deb.debian.org/debian/pool/main/x/xorg-server/xvfb_21.1.16-1.3+deb13u4_arm64.deb",
+    "size": 3123132,
+    "sha256": "2d1cfb5cd9ab9c453a3cdb8193e737deb1d89165213c5b94671f26bb7afa839b"
+  },
+  "x11-xkb-utils.deb": {
+    "url": "https://deb.debian.org/debian/pool/main/x/x11-xkb-utils/x11-xkb-utils_7.7+9_arm64.deb",
+    "size": 149276,
+    "sha256": "10ed52feb9520bddc6ecaa77fafb47e961b5f6310c539848ca478b31fe110cac"
+  },
+  "libxfont2.deb": {
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxfont/libxfont2_2.0.6-1+deb13u1_arm64.deb",
+    "size": 124836,
+    "sha256": "bd15438e61e968518e26f5f4a2523329f16e066652395db915d8b941bf71b5ba"
+  },
+  "libfontenc1.deb": {
+    "url": "https://deb.debian.org/debian/pool/main/libf/libfontenc/libfontenc1_1.1.8-1+b2_arm64.deb",
+    "size": 22528,
+    "sha256": "f78823e2d6f77708ed8adf72b5af721a46adabbc282243368063d77f2fd7ca4b"
+  },
+  "libunwind8.deb": {
+    "url": "https://deb.debian.org/debian/pool/main/libu/libunwind/libunwind8_1.8.1-0.1_arm64.deb",
+    "size": 55240,
+    "sha256": "bcf2d49ba4226aa321816ddbbfb3f3dde09594b814bd7afa81191a2d583bae95"
+  },
+  "box64.tar.gz": {
+    "url": "https://codeload.github.com/ptitSeb/box64/tar.gz/refs/tags/v0.4.4",
+    "size": 19670099,
+    "sha256": "99c6de4f509e46ab1de15df740d0e0ea338a7790efa3f67510dfbb975cc24029"
+  },
+  "gl4es-pinned.tar.gz": {
+    "url": "https://codeload.github.com/ptitSeb/gl4es/tar.gz/afa2a3466a91b6e84c284e95e7586107c4cbd869",
+    "size": 51028661,
+    "sha256": "9d8d32f7e7b985d13d9c0aa6c3b51cd62383d935c514ce0a2bf2996caea14226"
+  },
+  "wine-wow64.tar.xz": {
+    "url": "https://github.com/Kron4ek/Wine-Builds/releases/download/10.0/wine-10.0-amd64-wow64.tar.xz",
+    "size": 65074156,
+    "sha256": "aeebbbf239e548f0136f1cd72a2e109dd9a572a8f703da3c09fa40d74d5c255f"
+  },
+  "wine-10.0.tar.xz": {
+    "url": "https://dl.winehq.org/wine/source/10.0/wine-10.0.tar.xz",
+    "size": 32011244,
+    "sha256": "c5e0b3f5f7efafb30e9cd4d9c624b85c583171d33549d933cd3402f341ac3601"
+  },
+  "recipe.tar.gz": {
+    "url": "https://codeload.github.com/Kron4ek/Wine-Builds/tar.gz/refs/tags/10.0",
+    "size": 10116,
+    "sha256": "c708c26e9def4ef8d9d715e81e424d9f4433bad8af5d7bcece69e8b60c5b17c1"
+  },
+  "gcc-12_12.2.0.orig.tar.gz": {
+    "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/gcc-12_12.2.0.orig.tar.gz",
+    "size": 87090343,
+    "sha256": "b8298be16aeeb96a889c6afed0a8e2241b47452e89cc81fe65ea849d5c740fcb"
+  },
+  "gcc-12_12.2.0-14+deb12u1.debian.tar.xz": {
+    "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/gcc-12_12.2.0-14+deb12u1.debian.tar.xz",
+    "size": 1675204,
+    "sha256": "59f7f7763a0c355e3f27ff9e7ac80d06382b29939361a87e7b139226bfe7402e"
+  },
+  "gcc-12_12.2.0-14+deb12u1.dsc": {
+    "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/gcc-12_12.2.0-14+deb12u1.dsc",
+    "size": 27330,
+    "sha256": "3aed0b189189c744dc9f4b74798a51d3e512ea85e492568db788a927c88e20ba"
+  },
+  "libgcc-s1_12.2.0-14+deb12u1_amd64.deb": {
+    "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/libgcc-s1_12.2.0-14+deb12u1_amd64.deb",
+    "size": 49856,
+    "sha256": "3016e62cb4b7cd8038822870601f5ed131befe942774d0f745622cc77d8a88f7"
+  }
+}

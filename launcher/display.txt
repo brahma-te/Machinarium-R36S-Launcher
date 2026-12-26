@@ -1,0 +1,14 @@
+#!/bin/bash
+set -eo pipefail
+[[ $EUID != 0 && $(id -un) == ark && $(pwd -P) == /roms/ports/machinarium_07 ]] || exit 1
+base="$PWD/native/xserver"
+LD_LIBRARY_PATH="$base/usr/lib/aarch64-linux-gnu" "$base/Xvfb" :0 -screen 0 640x480x24 -nolisten tcp -extension GLX -noreset &
+server=$!
+trap 'kill -TERM "$server" 2>/dev/null || :; wait "$server" 2>/dev/null || :' EXIT
+for i in {1..120}; do
+    [[ -S /tmp/.X11-unix/X0 ]] && break
+    kill -0 "$server" || exit 2
+    sleep .1
+done
+test -S /tmp/.X11-unix/X0
+/bin/bash ./game.txt "$1"

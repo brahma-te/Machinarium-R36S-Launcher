@@ -1,0 +1,94 @@
+#!/bin/bash
+set -eo pipefail
+[[ $EUID != 0 && $(id -un) == ark ]] || exit 1
+mg=$(pwd -P)
+prof="$HOME/.local/share/machinarium-r36s-07"
+mode="$1"
+case "$mode" in
+    init) exec >"$prof/prefix.log" 2>&1 ;;
+    play) exec >"$prof/game.log" 2>&1 ;;
+    *) exit 2 ;;
+esac
+echo "Start $(date -Iseconds) uid=$EUID mode=$mode"
+export WINEPREFIX="$prof/wine" XDG_RUNTIME_DIR=/tmp/mgrun XDG_SESSION_TYPE=x11
+export WINEARCH=win64 WINEDEBUG=-all,err+all
+export HOME="$prof/home"
+mkdir -p -m 700 "$XDG_RUNTIME_DIR" "$HOME"
+bin="$mg/winebin64"
+box="$mg/box64"
+export WINELOADER="$bin/bin/wine" WINESERVER="$bin/bin/wineserver"
+export WINEDLLOVERRIDES="mscoree,mshtml,winemenubuilder,winewayland.drv,winevulkan,vulkan-1,winebth.sys,winebus.sys=;d3dx9_27=n,b"
+export BOX64_NOBANNER=1 BOX64_PATH="$bin/bin" PATH="$bin/bin:$PATH"
+export BOX64_LD_LIBRARY_PATH="$bin/lib/wine/x86_64-unix:$bin/lib:$bin/lib64:/usr/lib/aarch64-linux-gnu:/lib/aarch64-linux-gnu"
+export BOX64_DYNAREC=1 BOX64_DYNAREC_SAFEFLAGS=1 BOX64_DYNAREC_STRONGMEM=1 BOX64_DYNAREC_CALLRET=1 BOX64_DYNAREC_BIGBLOCK=1
+export BOX64_NOVULKAN=1
+export LD_LIBRARY_PATH="$mg/native"
+export BOX64_LIBGL="$mg/native/libGL.so.1" LIBGL_FB=3 LIBGL_ES=2 LIBGL_GL=21
+export LIBGL_EGL="$mg/native/mg07.so" LIBGL_GLES=/usr/lib/aarch64-linux-gnu/libGLESv2.so.2
+export LIBGL_GLXRECYCLE=0 LIBGL_BLITFULLSCREEN=0 LIBGL_BLITFB0=0
+export MG_RING=0 MG_LIMIT_FILE="$prof/fps.mode"
+if [[ $mode == init ]]; then
+    [[ ! -e $WINEPREFIX && ! -L $WINEPREFIX ]] || exit 3
+    # A temporary prefix may be renamed after wineserver exits. No saved game
+    # is ever placed here before the configuration has been verified.
+    tmp=$(mktemp -d "$prof/.wine-init-XXXXXXXX")
+    export WINEPREFIX="$tmp"
+    cleanup_init() {
+        timeout -k 2 8 "$box" "$WINESERVER" -k || :
+        echo "Setup interrupted"
+        if [[ -d $tmp && ! -L $tmp && $tmp == "$prof"/.wine-init-???????? ]]; then
+            python3 -IB "$mg/profile.py" "$tmp" --cancel
+        fi
+    }
+    trap cleanup_init EXIT
+    cd "$prof"
+    # The first Wine process automatically starts wineboot on a fresh
+    # prefix. Run one harmless command and wait for that one bootstrap.
+    # Wine can terminate its Unix loader with SIGKILL during teardown on
+    # this kernel. Require an explicit result inside the new C: drive,
+    # a stopped wineserver and a complete registry before committing.
+    "$box" "$WINESERVER" -f &
+    bootstrap_server=$!
+    sleep 1
+    rc=0
+    timeout --foreground -k 10 420 "$box" "$WINELOADER" cmd.exe /c 'echo ready>C:\mg07-ready.txt' || rc=$?
+    echo "Wine setup command status $rc after $SECONDS s"
+    if ((rc != 0 && rc != 137)); then exit "$rc"; fi
+    for i in {1..120}; do kill -0 "$bootstrap_server" 2>/dev/null || break; sleep .5; done
+    if kill -0 "$bootstrap_server" 2>/dev/null; then echo "Wine is still running"; exit 6; fi
+    wait "$bootstrap_server" || { echo "Wine server failed"; exit 7; }
+    test "$(tr -d '\r\n' < "$tmp/drive_c/mg07-ready.txt")" = ready || exit 8
+    unlink "$tmp/drive_c/mg07-ready.txt"
+    test -s "$tmp/user.reg" && test -s "$tmp/system.reg" && test -f "$tmp/drive_c/windows/explorer.exe" || exit 5
+    python3 -IB "$mg/profile.py" "$tmp"
+    trap - EXIT
+    echo "New profile created after $SECONDS s"
+    exit 0
+fi
+test -f "$WINEPREFIX/.machinarium-07"
+cd "$mg/gamedata"
+"$box" "$WINESERVER" -p -f &
+server=$!
+finish(){
+    trap - EXIT INT TERM
+    if [[ -n "$pad" ]]; then kill "$pad" 2>/dev/null || :; fi
+    timeout 6 "$box" "$WINESERVER" -k || :
+    kill -TERM "$server" 2>/dev/null || :
+    echo "End $(date -Iseconds) elapsed=$SECONDS"
+}
+trap finish EXIT
+trap 'exit 130' INT TERM
+sleep 1
+python3 -uB "$mg/pad.py" >"$prof/pad.log" 2>&1 &
+pad=$!
+"$box" "$WINELOADER" 'C:\windows\explorer.exe' /desktop=Machinarium,640x480 Machinarium.exe -ogl &
+wine=$!
+rc=0
+wait -n -p ended "$pad" "$wine" || rc=$?
+if [[ $ended == "$pad" ]]; then
+    if ((rc != 42)); then echo "Gamepad error $rc"; exit 1; fi
+    echo "Select + Start"
+    for i in {1..40}; do kill -0 "$wine" 2>/dev/null || break; sleep .15; done
+    rc=0
+fi
+exit "$rc"

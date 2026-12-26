@@ -1,0 +1,24 @@
+{
+  "cursor_ring": false,
+  "deadzone": 6500,
+  "left_speed": 305,
+  "right_speed": 76,
+  "dpad_speed": 112,
+  "quit_hold": 0.65,
+  "buttons": {
+    "0": "right",
+    "1": "left",
+    "2": "inventory",
+    "3": "hint",
+    "4": "Escape",
+    "5": "left",
+    "6": "right",
+    "7": "left",
+    "8": "up",
+    "9": "down",
+    "10": "west",
+    "11": "east",
+    "12": "select",
+    "13": "start"
+  }
+}
